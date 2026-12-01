@@ -163,7 +163,14 @@ const IMPACT = [
 ];
 
 const LAND_NOTE = "This is roughly what the form looks like from there, except that here the text holds still.";
-const SPIRIT = "All spiritual experiences are interesting to me: spirituality is one of my concerns, as are biology and neuroscience. I have a long experience of the sober edition.";
+// The spirituality sentence: placed in the middle of the impact answer, not at the top.
+// Second concern drawn at random (science / personal development); one time in two, the aside on modern psychology.
+// One time in two the sentence is clickable and opens (for now) the Buddhist joke; more targets may come.
+const SPIRIT = () => "All spiritual experiences are interesting to me: spirituality is one of my concerns, as are "
+ + (Math.random() < 1/2 ? "science" : "personal development")
+ + (Math.random() < 1/2 ? " (I hate modern psychology)" : "")
+ + " and neuroscience. I have a long experience of the sober meditation.";
+const SPIRIT_CLICK_ODDS = 1/2;
 // What SPIRIT opens, in place, depending on the sibling instance of the land node (see VERSIONS, group "land").
 // Text and French versions to come, each as one more sibling.
 const YT_ID = "ZP-S84XOwvQ";
@@ -469,10 +476,13 @@ function render(v, mystery){
  document.getElementById("kicker").textContent = "env · " + TYPES[v.type] + (v.kind === "page" ? "" : ", filtered");
  document.title = "env " + i + "/" + GROUPS.length + " · " + v.name + " — Jean Camille d'Ornano";
 
- const spirit = v.opens
-  ? `<p><button class="pq" type="button" id="spb" aria-expanded="false">${SPIRIT}</button></p><div class="reveal" id="spr">${SPIRIT_OPENS[v.opens]}</div>`
-  : P([SPIRIT]);
- document.getElementById("impact").innerHTML = (v.kind === "land" ? P([LAND_NOTE]) + spirit : "") + P(IMPACT);
+ const sp = SPIRIT();
+ const spirit = v.opens && Math.random() < SPIRIT_CLICK_ODDS
+  ? `<p><button class="pq" type="button" id="spb" aria-expanded="false">${sp}</button></p><div class="reveal" id="spr">${SPIRIT_OPENS[v.opens]}</div>`
+  : P([sp]);
+ document.getElementById("impact").innerHTML = v.kind === "land"
+  ? P([LAND_NOTE]) + P(IMPACT.slice(0, 3)) + spirit + P(IMPACT.slice(3))
+  : P(IMPACT);
  document.getElementById("use").innerHTML = P([USE]);
  document.getElementById("other").innerHTML = (v.belief ? `<p class="belief">${BELIEF}</p>` : "") + LINKS;
 

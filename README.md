@@ -12,7 +12,7 @@ Each visit lands at random on one of 7 versions of "env" (the application form a
 | old-print | sepia + grain | standard |
 | night-scan | grayscale + scanlines | standard (without the closing belief) |
 | more-than-smart | duotone | standard + "why a link" (deadline turned into an advantage) |
-| land-video, land-youtube | wavy, rotating hues (one button in the list of nodes: "I've already taken acid ;)") | two sibling instances, reached through branch `land`: standard + short note + spirituality paragraph (a concern, like biology and neuroscience), which opens in place the video hosted here (`media/sober-en.mp4`) or its YouTube link + "Welcome to Self-Evolving Land" sign |
+| land-video, land-youtube | wavy, rotating hues (one button in the list of nodes: "I've already taken acid ;)") | two sibling instances, reached through branch `land`: standard + short note + spirituality sentence in the middle of the impact answer (a concern, like science or personal development, and neuroscience; "sober meditation"), clickable one time in two, which opens in place the video hosted here (`media/sober-en.mp4`) or its YouTube link + "Welcome to Self-Evolving Land" sign |
 | art-nouveau | Art Nouveau | as more-than-smart + the "more than optimal" oxymoron-pleonasm |
 | delacroix | after Delacroix | as art-nouveau |
 | fusion-text | none | "Copying graphs: from sums to products" (the car in the plane), as text |
