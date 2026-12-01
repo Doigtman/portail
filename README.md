@@ -26,6 +26,11 @@ Each visit lands at random on one of 7 versions of "env" (the application form a
 
 `why-en` is the English section on its own, with "→ en français": English ↔ French is a loop. `oxy-discuss` opens a conversation with Claude, given only the phrase and the fact that it is a candidate oxymoron-pleonasm, staying on it.
 
+**From the oxymoron to the graph-friendly language.** Only in this section: the oxymoron-pleonasm story ("More than oxymore") leads to **N8** (branch `n8`), then to **a universal language?** (branch `lang`), then to the graph-friendly language section of the hyperprompt (`HYPERPROMPT.md`, §5, in cantor-trajectory-watermarking). Each idea comes in three kinds of node, drawn by random mix:
+- text (`n8-text`, `lang-text`);
+- video (`n8-video-1`, `n8-video-2`, in `media/`);
+- orienting chat (`n8-chat`, `lang-chat`, and `oxy-discuss`): opens Claude starting from the idea and drifting toward the next topics (`ATTRACTORS`). Forcing is `weak` for now (suggest a little, do not insist); `strong` exists in `FORCE`, for later.
+
 **Branches and their random.** A branch (`BRANCHES` in `index.html`) goes from one source vertex to several target vertices, with a mode:
 - `mix`: random target, with the map (list of nodes) with probability `mapOdds`, otherwise mystery (map hidden);
 - `map`: random target, map shown;

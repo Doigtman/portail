@@ -178,14 +178,15 @@ const LINKS = `<ul class="links">
 
 const SMART = [
  "Why a link rather than a text? An application has a deadline, and once it is sent it can't be changed. Instead of fighting that, I turned it into an advantage: the form holds one fixed link, and the page behind it keeps getting better. The deadline is no longer the end of the work, only the moment the link was handed over.",
- "Smart, I think. Even more than smart."
+ "Smart, I think. More than smart."
 ];
 const PQ = "“The deadline problem, solved more than optimally.”";
-const OXY = `<p>A candidate for an <b>oxymoron-pleonasm</b>. “Optimal” already means “the best possible”. So “more than optimal” is two things at once:</p>
+const OXY = `<p><b>More than oxymore</b></p>
+<p>A candidate for an <b>oxymoron-pleonasm</b>. “Optimal” already means “the best possible”. So “more than optimal” is two things at once:</p>
 <p>– a <b>pleonasm</b>: it adds “more” to what is already the maximum, saying the same thing twice (like “climb up”);<br>
 – an <b>oxymoron</b>: it claims something impossible, since nothing can beat the best possible (like “deafening silence”).</p>
 <p>Same family as “more than perfect”, which French grammar turned into a real tense: the <i>plus-que-parfait</i>.</p>
-<p>And the name “oxymoron-pleonasm” is itself an oxymoron: it glues together two opposite figures, one that says the same thing twice, one that says two incompatible things. Hence the small paradox: an expression that agrees too much with itself, and disagrees with itself, at the same time.</p>`;
+<p>And the name “oxymoron-pleonasm” is itself an oxymoron: it glues together two opposite figures, one that says the same thing twice, one that says two incompatible things. Hence the small paradox: an expression that agrees too much with itself, and disagrees with itself, at the same time.</p>` + `<p><a class="pq" href="?v=n8" data-br="n8">→ N8</a></p>`;
 
 // French side of the "why a link" section, and the small bilingual tree around it.
 const WHY_TITLE_FR = "Pourquoi un lien plutôt qu'un texte ?";
@@ -196,8 +197,41 @@ const OXY_FR = `<p>Candidat à l'<b>oxymore-pléonasme</b>. « Optimal » veut d
 <p>– un <b>pléonasme</b> : on rajoute « plus » à ce qui est déjà au maximum, on dit deux fois la même chose (comme « monter en haut ») ;<br>
 – un <b>oxymore</b> : on affirme quelque chose d'impossible, puisque rien ne peut dépasser le meilleur possible (comme « obscure clarté »).</p>
 <p>Même famille que « plus que parfait », dont la grammaire a fait un vrai temps : le plus-que-parfait.</p>
-<p>Et le mot « oxymore-pléonasme » est lui-même un oxymore : il colle ensemble deux figures opposées, l'une qui dit deux fois la même chose, l'autre qui dit deux choses incompatibles. D'où le petit paradoxe : une expression qui est à la fois trop d'accord avec elle-même, et en désaccord avec elle-même.</p>`;
-const DISCUSS_PROMPT = "On parle de l'expression « résolu plus qu'optimalement », sur la page portail de Jean Camille d'Ornano (https://doigtman.github.io/portail/). Elle est candidate à l'oxymore-pléonasme, et « oxymore-pléonasme » est lui-même un oxymore. Restons sur cet oxymore.";
+<p>Et le mot « oxymore-pléonasme » est lui-même un oxymore : il colle ensemble deux figures opposées, l'une qui dit deux fois la même chose, l'autre qui dit deux choses incompatibles. D'où le petit paradoxe : une expression qui est à la fois trop d'accord avec elle-même, et en désaccord avec elle-même.</p>` + `<p><a class="pq" href="?v=n8" data-br="n8">→ N8</a></p>`;
+// From the oxymoron to N8, to the universality of a language, to the graph-friendly language.
+// Each idea comes in three kinds of node: text, video, and an orienting chat.
+const GF_URL = "https://github.com/Doigtman/cantor-trajectory-watermarking/blob/main/HYPERPROMPT.md#5-langage-de-graphes-de-concepts";
+const N8_TEXT = [
+ "Write “n” followed by the word for eight, and in many European languages you get the word for night:",
+ "French n + huit → nuit · Spanish n + ocho → noche · Italian n + otto → notte · Portuguese n + oito → noite · Romanian n + opt → noapte · German n + acht → Nacht · Dutch n + acht → nacht · English n + eight → night · Greek ν + οκτώ (okto) → νύχτα (nychta)",
+ "The two words come from two different old roots. But they changed side by side, language after language, and the correspondence held: languages evolve in parallel.",
+ "Idioms resist more: few of them cross over. My favourite: “fair enough”. And sometimes a word crosses anyway: in French, “gênant” has come in and is taking the place of the older “embarrassant”."
+];
+const LANG_TEXT = [
+ "If languages evolve in parallel and keep their correspondences, there is room for a language shared further: between humans, and between humans and other intelligences.",
+ "That is the idea of my graph-friendly language, from the hyperprompt: concepts as nodes, ordered by precision, from plain text up to mathematics, meant as a common language between diverse intelligences, human or not. A language that builds itself, as a candidate to universality."
+];
+// Orienting chat: Claude starts from one idea and drifts toward the attractor topics.
+// force "weak" (default for now): suggest the topics a little; "strong": steer more firmly.
+const ATTRACTORS = {
+ n8:   "N8: “n” + the word for eight gives the word for night in many European languages (nuit/huit, noche/ocho, Nacht/acht, night/eight…), a sign that languages evolve in parallel (video: https://doigtman.github.io/portail/?v=n8)",
+ lang: "the universality of a language, shared between intelligences, human or not",
+ gf:   "Jean Camille d'Ornano's graph-friendly language, from the hyperprompt (concepts as nodes, ordered by precision, from plain text up to mathematics), a language that builds itself as a candidate to universality: " + GF_URL
+};
+const STARTS = {
+ oxy:  "the phrase “The deadline problem, solved more than optimally” (« résolu plus qu'optimalement »), a candidate oxymoron-pleonasm; and “oxymoron-pleonasm” is itself an oxymoron",
+ n8:   ATTRACTORS.n8,
+ lang: ATTRACTORS.lang
+};
+const FORCE = {
+ weak:   "Suggest these topics a little, now and then, when it fits. If the person does not want to go that way, do not insist.",
+ strong: "Steer toward these topics more firmly."
+};
+const chatPrompt = (start, attractors, force = "weak") =>
+ `This conversation starts from the “portail” page of Jean Camille d'Ornano (https://doigtman.github.io/portail/). Start from: ${STARTS[start]}. Topics to drift toward, in this order: ${attractors.map(a => ATTRACTORS[a]).join(" → ")}. ${FORCE[force]}`;
+const chatLink = (start, attractors, force) =>
+ `<p><a class="pq" href="https://claude.ai/new?q=${encodeURIComponent(chatPrompt(start, attractors, force))}" target="_blank" rel="noopener">→ open the conversation with Claude</a></p>`;
+const n8Video = i => `<video controls preload="none" playsinline poster="media/n8-${i}.jpg" src="media/n8-${i}.mp4" style="width:100%;border-radius:8px;display:block"></video>`;
 const link = (to, text, br) => `<p><a class="pq" href="?v=${to}" ${br ? "data-br" : "data-v"}="${to}">${text}</a></p>`;
 
 const FUSION_TITLE = "Copying graphs: from sums to products";
@@ -245,6 +279,12 @@ const VERSIONS = [
  ,{id:"why-fr-poetic",   name:"Pourquoi un lien · poétique", type:"reader", kind:"page", page:"why-fr-poetic"}
  ,{id:"why-fr-plain",    group:"why-fr", name:"Pourquoi un lien · traduction", type:"reader", kind:"page", page:"why-fr-plain"}
  ,{id:"why-fr-plain-more", group:"why-fr", name:"Pourquoi un lien · traduction", type:"reader", kind:"page", page:"why-fr-plain-more"}
+ ,{id:"n8-text",    group:"n8", name:"N8 · text",  type:"beyond", kind:"page", page:"n8-text"}
+ ,{id:"n8-video-1", group:"n8", name:"N8 · video", type:"beyond", kind:"page", page:"n8-video-1"}
+ ,{id:"n8-video-2", group:"n8", name:"N8 · video", type:"beyond", kind:"page", page:"n8-video-2"}
+ ,{id:"n8-chat",    group:"n8", name:"N8 · chat",  type:"beyond", kind:"page", page:"n8-chat"}
+ ,{id:"lang-text",  group:"lang", name:"A universal language? · text", type:"beyond", kind:"page", page:"lang-text"}
+ ,{id:"lang-chat",  group:"lang", name:"A universal language? · chat", type:"beyond", kind:"page", page:"lang-chat"}
  ,{id:"oxy-discuss",     name:"Discuss the oxymoron-pleonasm", type:"beyond", kind:"page", page:"oxy-discuss"}
 ];
 const PAGES = {
@@ -263,8 +303,14 @@ const PAGES = {
  "why-fr-plain-more": {title: () => WHY_TITLE_FR, html: () => P([WHY_FR])
    + link("why-fr-poetic", "→ reformulation poétique") + link("oxy-discuss", "→ en discuter") + link("why-en", "→ in English")},
  // Discussion: by default, Claude with the one piece of context, staying on the oxymoron.
+ "n8-text":    {title: () => "N8", html: () => P(N8_TEXT) + link("lang", "→ a universal language?", true)},
+ "n8-video-1": {title: () => "N8", html: () => n8Video(1) + link("lang", "→ a universal language?", true)},
+ "n8-video-2": {title: () => "N8", html: () => n8Video(2) + link("lang", "→ a universal language?", true)},
+ "n8-chat":    {title: () => "N8", html: () => P([N8_TEXT[0], N8_TEXT[1]]) + chatLink("n8", ["lang", "gf"]) + link("lang", "→ a universal language?", true)},
+ "lang-text":  {title: () => "A universal language?", html: () => P(LANG_TEXT) + `<p><a class="pq" href="${GF_URL}">→ the graph-friendly language, in the hyperprompt</a></p>`},
+ "lang-chat":  {title: () => "A universal language?", html: () => P([LANG_TEXT[0]]) + chatLink("lang", ["gf"]) + `<p><a class="pq" href="${GF_URL}">→ the graph-friendly language, in the hyperprompt</a></p>`},
  "oxy-discuss": {title: () => "Oxymore-pléonasme : en discuter", html: () =>
-   `<p>${PQ_FR}</p><p><a class="pq" href="https://claude.ai/new?q=${encodeURIComponent(DISCUSS_PROMPT)}" target="_blank" rel="noopener">→ ouvrir la discussion avec Claude</a></p>`
+   `<p>${PQ_FR}</p>` + chatLink("oxy", ["n8", "lang", "gf"]) + link("n8", "→ N8", true)
    + link("why-fr-poetic", "→ retour à la phrase") + link("why-en", "→ in English")}
 };
 
@@ -277,6 +323,8 @@ const BRANCHES = {
  arrival: {from:"portail", to:"*", mode:"mix", mapOdds:1/3, label:"arriving"},
  land:    {from:"env", to:["land-video","land-youtube"], mode:"mix", mapOdds:1/3, label:"Self-Evolving Land"},
  fr:      {from:"why-en", to:["why-fr-poetic","why-fr-plain","why-fr-plain-more"], mode:"mix", mapOdds:1/3, label:"en français"},
+ n8:      {from:"oxy", to:["n8-text","n8-video-1","n8-video-2","n8-chat"], mode:"mix", mapOdds:1/3, label:"N8"},
+ lang:    {from:"n8", to:["lang-text","lang-chat"], mode:"mix", mapOdds:1/3, label:"a universal language?"},
  "why-fr": {from:"why-en", to:["why-fr-plain","why-fr-plain-more"], mode:"mix", mapOdds:1/3, label:"traduction"}
 };
 // A group of sibling instances is reached through the branch of the same name.
@@ -310,6 +358,7 @@ const EDGES = [
  {from:"why-fr-poetic", to:"oxy-discuss", label:"en discuter"}, {from:"why-fr-poetic", to:"why-en", label:"in English"},
  {from:"why-fr-plain", to:"why-en", label:"in English"},
  {from:"why-fr-plain-more", to:"why-fr-poetic", label:"reformulation poétique"}, {from:"why-fr-plain-more", to:"oxy-discuss", label:"en discuter"}, {from:"why-fr-plain-more", to:"why-en", label:"in English"},
+ ...["n8-text","n8-video-1","n8-video-2","n8-chat"].flatMap(f => [{from:"oxy-discuss", to:f, label:"N8"}, ...["lang-text","lang-chat"].map(to => ({from:f, to, label:"a universal language?"}))]),
  {from:"oxy-discuss", to:"why-fr-poetic", label:"retour à la phrase"}, {from:"oxy-discuss", to:"why-en", label:"in English"}
 ];
 const out = id => EDGES.filter(e => e.from === id && VERSIONS.some(x => x.id === e.to));
