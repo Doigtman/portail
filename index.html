@@ -143,6 +143,7 @@ h1{font:600 clamp(27px,4.6vw,40px)/1.12 "Cormorant Garamond",Georgia,serif;margi
   <div class="fb" id="fb"></div>
  </div>
 
+ <p class="nodes" id="impr"></p>
  <nav class="nodes" aria-label="Where you are">Tree: <span id="crumb"></span></nav>
  <nav class="nodes" aria-label="All versions">Nodes of this tree: <span id="nodes"></span></nav>
  <nav class="nodes" aria-label="Arrows from this node">Arrows from this node: <span id="edges"></span></nav>
@@ -303,8 +304,14 @@ const VERSIONS = [
  ,{id:"lang-youtube-en", group:"lang", name:"A universal language? · video link", type:"beyond", kind:"page", page:"lang-youtube-en"}
  ,{id:"lang-youtube-fr", group:"lang", name:"Un langage universel ? · lien vidéo", type:"beyond", kind:"page", page:"lang-youtube-fr"}
  ,{id:"lang-chat",  group:"lang", name:"A universal language? · chat", type:"beyond", kind:"page", page:"lang-chat"}
+ ,{id:"claude-improvements", name:"Claude improvements", type:"beyond", kind:"page", page:"claude-improvements"}
  ,{id:"oxy-discuss",     name:"Discuss the oxymoron-pleonasm", type:"beyond", kind:"page", page:"oxy-discuss"}
 ];
+// Improvements to Claude proposed by this project. Later: tailor-made assistants, based on Claude, that have them.
+const CLAUDE_IMPROVEMENTS = [
+ ["Pre-move prompts", "Being able to send a prompt while Claude is thinking. Claude then has the choice: either put it straight after the current work, waiting its turn, or consult it to support or strengthen the work in progress, without disturbing it too much (for instance without stopping it)."]
+];
+const IMPROVEMENT_BUTTON_ODDS = 1/2;
 const PAGES = {
  "text":         {title: () => FUSION_TITLE, html: () => P(FUSION)},
  "picture":      {title: () => FUSION_TITLE, html: () => FUSION_SVG + `<p>${FUSION_SHORT}</p>`},
@@ -333,6 +340,9 @@ const PAGES = {
  "lang-youtube-en": {title: () => "A universal language?", html: () => ytLink(YT.lang_en) + NEXT_GF()},
  "lang-youtube-fr": {title: () => "Un langage universel ?", html: () => ytLink(YT.lang_fr) + NEXT_GF()},
  "lang-chat":       {title: () => "A universal language?", html: () => P([LANG_TEXT[0]]) + chatLink("lang", ["gf"]) + NEXT_GF()},
+ "claude-improvements": {title: () => "Claude improvements", html: () =>
+   CLAUDE_IMPROVEMENTS.map(([t, d]) => `<p><b>${t}.</b> ${d}</p>`).join("")
+   + `<p>Later, tailor-made assistants, based on Claude, will have these features.</p>`},
  "oxy-discuss": {title: () => "Oxymore-pléonasme : en discuter", html: () =>
    `<p>${PQ_FR}</p>` + chatLink("oxy", ["n8", "lang", "gf"]) + link("n8", "→ N8", true)
    + link("why-fr-poetic", "→ retour à la phrase") + link("why-en", "→ in English")}
@@ -420,6 +430,8 @@ let cur = null;
 function render(v, mystery){
  cur = v;
  const fromDraw = via && via.id === v.id ? via : null; via = null;
+ document.getElementById("impr").innerHTML = v.id !== "claude-improvements" && Math.random() < IMPROVEMENT_BUTTON_ODDS
+  ? `<a href="?v=claude-improvements" data-v="claude-improvements">Claude improvements</a>` : "";
  const fb = document.getElementById("fb");
  fb.innerHTML = fromDraw && Math.random() < FEEDBACK_ODDS
   ? `<button type="button" data-d="1">You like it</button><button type="button" data-d="-1">You don't like it</button><button type="button" data-d="0">I could like it, for now I'm intrigued…</button>` : "";
@@ -487,7 +499,7 @@ function render(v, mystery){
   ? ed.map(e => `<a href="?v=${e.to}" data-v="${e.to}" title="${e.label}">→ ${VERSIONS.find(x => x.id === e.to).name} · <i>${e.label}</i></a>`).join("")
   : "none yet";
  document.querySelectorAll("#nodes a[data-g]").forEach(a => a.onclick = e => { e.preventDefault(); const f = enter(a.dataset.g); go(f.v, f.mystery); });
- document.querySelectorAll("#edges a, #fusion a[data-v]").forEach(a => a.onclick = e => { e.preventDefault(); go(VERSIONS.find(x => x.id === a.dataset.v)); });
+ document.querySelectorAll("#edges a, #fusion a[data-v], #impr a").forEach(a => a.onclick = e => { e.preventDefault(); go(VERSIONS.find(x => x.id === a.dataset.v)); });
  const m = document.getElementById("myst");
  if (m) m.onclick = () => { const ed = out(m.dataset.from).filter(e => VERSIONS.find(x => x.id === e.to).kind === "page");
   go(VERSIONS.find(x => x.id === ed[Math.floor(Math.random()*ed.length)].to), true); };
