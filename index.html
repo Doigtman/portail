@@ -137,6 +137,7 @@ h1{font:600 clamp(27px,4.6vw,40px)/1.12 "Cormorant Garamond",Georgia,serif;margi
   <div class="page" id="page"></div>
  </div>
 
+ <nav class="nodes" aria-label="Where you are">Tree: <span id="crumb"></span></nav>
  <nav class="nodes" aria-label="All versions">Nodes of this tree: <span id="nodes"></span></nav>
  <nav class="nodes" aria-label="Arrows from this node">Arrows from this node: <span id="edges"></span></nav>
  <p class="note">A personal, deliberately altered reconstruction of an application form. Not an Anthropic page. Each version is a candidate reference text, open to change; arrows leaving it need not stay about this application.</p>
@@ -155,7 +156,11 @@ const IMPACT = [
 
 const ACID = "This is roughly what the form looks like from there, except that here the text holds still.";
 const SPIRIT = "All spiritual experiences are interesting to me: spirituality is one of my concerns, as are biology and neuroscience. I have a long experience of the sober edition.";
-const JOKE = ""; // the joke SPIRIT leads to (to be written by Jean Camille); while empty, SPIRIT is plain text
+// The joke SPIRIT leads to, in several versions (video / text, English / French). While empty, SPIRIT is plain text.
+const JOKES = [
+ {label:"video · English", html:`<video controls preload="none" playsinline poster="media/joke-en.jpg" src="media/joke-en.mp4" style="width:100%;border-radius:8px;display:block"></video>`}
+];
+const JOKE = JOKES.map(j => `<p><b>${j.label}</b></p>${j.html}`).join("");
 
 const USE = "Concretely: turn the label app into something anyone can install and try on their own photos and sounds; let the hyperprompt really run (long multi-session loops, twin sessions, torch-passing) and see what it converges to; build a first prototype of the graph language; keep everything public. Claude codes, I think; Ultra lets the two keep the same pace.";
 
@@ -198,6 +203,13 @@ const FUSION_SVG = `<svg viewBox="0 0 660 230" role="img" aria-label="A car on t
 <g stroke-width="1.5"><path d="M200 105h30m-8-6 8 6-8 6M425 105h30m-8-6 8 6-8 6"/></g>
 </svg>`;
 
+// Tree (for now the graph is a tree). ROOT is the reference vertex; TRUNK holds the depth-1 vertices
+// hanging from it. The 9 nodes below are provisionally attached to the first one, "env".
+const ROOT = {id:"portail", name:"portail"};
+const TRUNK = [
+ {id:"env", name:"env · my application to Claude for Open Source", parent:"portail"}
+];
+
 const VERSIONS = [
  {id:"blueprint",       name:"Blueprint",       type:"reader", kind:"standard", belief:true,  fusion:"direct"},
  {id:"old-print",       name:"Old print",       type:"reader", kind:"standard", belief:true,  fusion:"direct"},
@@ -209,6 +221,7 @@ const VERSIONS = [
  {id:"fusion-text",     name:"Fusing graphs · text",    type:"beyond", kind:"page", page:"text"},
  {id:"fusion-picture",  name:"Fusing graphs · picture", type:"beyond", kind:"page", page:"picture"}
 ];
+VERSIONS.forEach(v => v.under = v.under || "env");
 const FORM = VERSIONS.filter(v => v.kind !== "page");
 
 // Graph: nodes are VERSIONS, typed by TYPES; edges are EDGES, each with a free label.
@@ -297,6 +310,8 @@ function render(v, mystery){
  if (b) b.onclick = () => { const r = document.getElementById("rev"); r.classList.toggle("on"); b.setAttribute("aria-expanded", r.classList.contains("on")); };
  document.querySelectorAll("a.pq[data-v]").forEach(a => a.onclick = e => { e.preventDefault(); go(VERSIONS.find(x => x.id === a.dataset.v)); });
 
+ const t = TRUNK.find(x => x.id === v.under);
+ document.getElementById("crumb").textContent = ROOT.name + " › " + t.name + " › " + v.name;
  document.getElementById("nodes").innerHTML = VERSIONS.map((x, k) =>
   `<a href="?v=${x.id}" data-v="${x.id}" class="${x.id === v.id ? "cur" : ""}">${k+1} · ${x.name}</a>`).join("");
  const ed = out(v.id);

@@ -26,6 +26,8 @@ Each visit lands at random on one of 7 versions of "env" (the application form a
 
 ## Graph
 
+For now the graph is a tree. Its root is `portail` (the reference vertex). The depth-1 vertices hanging from it are listed in `TRUNK`; there is one so far, `env` (this application), and the 9 nodes below are provisionally attached to it. Other depth-1 vertices may come, from the same root.
+
 The page is a graph with typed nodes and labelled edges, all in `index.html`:
 
 - `VERSIONS`: the nodes. Each has a `type`, a key of `TYPES`.
@@ -34,3 +36,7 @@ The page is a graph with typed nodes and labelled edges, all in `index.html`:
 - `EDGES`: the arrows, `{from, to, label}`, with a free text label. The page lists the arrows leaving the current node. An edge may later point to nodes that have nothing to do with the application.
 
 To add a node, add it to `VERSIONS` (and its texts); to add an arrow, add it to `EDGES`. Author: Jean Camille d'Ornano.
+
+## Next
+
+Each of the 9 directions will offer several versions, in a mix of random-mystery and random-map.
