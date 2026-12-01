@@ -70,13 +70,13 @@ h1{font:600 clamp(27px,4.6vw,40px)/1.12 "Cormorant Garamond",Georgia,serif;margi
 /* 4 — Duotone (more than smart) */
 .v-more-than-smart .stage{filter:url(#duo)}
 
-/* 5 — Acid */
-.v-acid .stage{filter:url(#wave) saturate(2.1);animation:hue 14s linear infinite;background:linear-gradient(120deg,#fbe7ff,#e6fff4,#fff7d6,#e3ecff)}
+/* 5 — Self-Evolving Land (wavy, rotating hues) */
+.v-land .stage{filter:url(#wave) saturate(2.1);animation:hue 14s linear infinite;background:linear-gradient(120deg,#fbe7ff,#e6fff4,#fff7d6,#e3ecff)}
 @keyframes hue{to{filter:url(#wave) saturate(2.1) hue-rotate(360deg)}}
 .sign{position:relative;margin:4px 0 22px auto;max-width:330px;transform:rotate(3deg);background:linear-gradient(#b5793e,#8a5528);color:#fff7e3;border:3px solid #5d3818;border-radius:6px;padding:10px 14px;text-align:center;box-shadow:0 6px 0 #5d3818,0 12px 22px rgba(0,0,0,.25)}
 .sign b{display:block;font:700 17px/1.2 "Cinzel Decorative",Georgia,serif;letter-spacing:.03em}
 .sign span{font-size:12.5px;opacity:.9}
-@media (prefers-reduced-motion:reduce){.v-acid .stage{animation:none}}
+@media (prefers-reduced-motion:reduce){.v-land .stage{animation:none}}
 
 /* 6 — Art Nouveau */
 .v-art-nouveau .stage{--paper:#ece4c7;--ink:#2e3a1e;--muted:#66704f;--line:#b9a565;--field:rgba(255,251,234,.75);--accent:#a8822a;--note:rgba(168,130,42,.1);
@@ -154,7 +154,7 @@ const IMPACT = [
  "And something rarer: I film myself a lot. Artistic, humorous videos, nearly all of them concerned with AI, playing with it, worrying about it, often (I believe) ahead of their time. A kind of recorded human laboratory, over years. Put that next to a pianist's ear, a mathematician's eye and many interests, and in my humble opinion you get an outsider worth betting on, for this program and for any kind of collaboration."
 ];
 
-const ACID = "This is roughly what the form looks like from there, except that here the text holds still.";
+const LAND_NOTE = "This is roughly what the form looks like from there, except that here the text holds still.";
 const SPIRIT = "All spiritual experiences are interesting to me: spirituality is one of my concerns, as are biology and neuroscience. I have a long experience of the sober edition.";
 // The joke SPIRIT leads to, in several versions (video / text, English / French). While empty, SPIRIT is plain text.
 const JOKES = [
@@ -215,7 +215,7 @@ const VERSIONS = [
  {id:"old-print",       name:"Old print",       type:"reader", kind:"standard", belief:true,  fusion:"direct"},
  {id:"night-scan",      name:"Night scan",      type:"reader", kind:"standard", belief:false, fusion:"branch"},
  {id:"more-than-smart", name:"Duotone · more than smart", type:"reader", kind:"smart", belief:true, fusion:"branch"},
- {id:"acid",            name:"I've already taken acid ;)", type:"reader", kind:"acid", belief:true, fusion:"branch"},
+ {id:"land",            name:"Self-Evolving Land", chip:"I've already taken acid ;)", type:"reader", kind:"land", belief:true, fusion:"branch"},
  {id:"art-nouveau",     name:"Art Nouveau",     type:"reader", kind:"poetic", belief:true},
  {id:"delacroix",       name:"After Delacroix", type:"reader", kind:"poetic", belief:true},
  {id:"fusion-text",     name:"Fusing graphs · text",    type:"beyond", kind:"page", page:"text"},
@@ -235,7 +235,7 @@ const TYPES = {
 const EDGES = [
  {from:"more-than-smart", to:"art-nouveau", label:"the deadline problem, solved more than optimally"},
  {from:"more-than-smart", to:"delacroix",   label:"the deadline problem, solved more than optimally"},
- ...["night-scan","more-than-smart","acid"].flatMap(f => [
+ ...["night-scan","more-than-smart","land"].flatMap(f => [
   {from:f, to:"fusion-text",    label:"fusing graphs, as text"},
   {from:f, to:"fusion-picture", label:"fusing graphs, as a picture"}])
 ];
@@ -286,11 +286,11 @@ function render(v, mystery){
  const spirit = JOKE
   ? `<p><button class="pq" type="button" id="jkb" aria-expanded="false">${SPIRIT}</button></p><div class="reveal" id="jk">${JOKE}</div>`
   : P([SPIRIT]);
- document.getElementById("impact").innerHTML = (v.kind === "acid" ? P([ACID]) + spirit : "") + P(IMPACT);
+ document.getElementById("impact").innerHTML = (v.kind === "land" ? P([LAND_NOTE]) + spirit : "") + P(IMPACT);
  document.getElementById("use").innerHTML = P([USE]);
  document.getElementById("other").innerHTML = (v.belief ? `<p class="belief">${BELIEF}</p>` : "") + LINKS;
 
- document.getElementById("sign").innerHTML = v.kind === "acid"
+ document.getElementById("sign").innerHTML = v.kind === "land"
   ? `<div class="sign" role="img" aria-label="Welcome to Self-Evolving Land"><b>Welcome to Self-Evolving Land</b><span>Bienvenue dans Auto-Évolutive Land</span></div>` : "";
 
  document.getElementById("deco").innerHTML = v.id === "art-nouveau" ? NOUVEAU_FRAME : "";
@@ -313,7 +313,7 @@ function render(v, mystery){
  const t = TRUNK.find(x => x.id === v.under);
  document.getElementById("crumb").textContent = ROOT.name + " › " + t.name + " › " + v.name;
  document.getElementById("nodes").innerHTML = VERSIONS.map((x, k) =>
-  `<a href="?v=${x.id}" data-v="${x.id}" class="${x.id === v.id ? "cur" : ""}">${k+1} · ${x.name}</a>`).join("");
+  `<a href="?v=${x.id}" data-v="${x.id}" class="${x.id === v.id ? "cur" : ""}">${k+1} · ${x.chip || x.name}</a>`).join("");
  const ed = out(v.id);
  document.getElementById("edges").innerHTML = ed.length
   ? ed.map(e => `<a href="?v=${e.to}" data-v="${e.to}" title="${e.label}">→ ${VERSIONS.find(x => x.id === e.to).name} · <i>${e.label}</i></a>`).join("")
@@ -329,7 +329,8 @@ function go(v, mystery){
  render(v, mystery); window.scrollTo({top:0});
 }
 
-const qs = new URLSearchParams(location.search), q = qs.get("v");
+const OLD_IDS = {["a"+"cid"]:"land"};
+const qs = new URLSearchParams(location.search), q = OLD_IDS[qs.get("v")] || qs.get("v");
 // Arrival without ?v=: one time in three, random-map (a form version, list of nodes visible);
 // two times in three, random-mystery (any node, list of nodes hidden).
 const ARRIVAL_MAP_ODDS = 1/3;

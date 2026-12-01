@@ -12,13 +12,13 @@ Each visit lands at random on one of 7 versions of "env" (the application form a
 | old-print | sepia + grain | standard |
 | night-scan | grayscale + scanlines | standard (without the closing belief) |
 | more-than-smart | duotone | standard + "why a link" (deadline turned into an advantage) |
-| acid | acid (chip: "I've already taken acid ;)") | standard + short note + spirituality paragraph (a concern, like biology and neuroscience; leads to a joke, to come) + "Welcome to Self-Evolving Land" sign |
+| land | wavy, rotating hues (button in the list of nodes: "I've already taken acid ;)") | standard + short note + spirituality paragraph (a concern, like biology and neuroscience; leads to a joke, to come) + "Welcome to Self-Evolving Land" sign |
 | art-nouveau | Art Nouveau | as more-than-smart + the "more than optimal" oxymoron-pleonasm |
 | delacroix | after Delacroix | as art-nouveau |
 | fusion-text | none | "Copying graphs: from sums to products" (the car in the plane), as text |
 | fusion-picture | none | the same, as an illustration |
 
-**Graph fusion box.** blueprint and old-print carry the "copying graphs" text directly in a box. night-scan, more-than-smart and acid carry the same box in short, with two arrows (to fusion-text and fusion-picture) and a **random-mystery** button. art-nouveau and delacroix have no box.
+**Graph fusion box.** blueprint and old-print carry the "copying graphs" text directly in a box. night-scan, more-than-smart and land carry the same box in short, with two arrows (to fusion-text and fusion-picture) and a **random-mystery** button. art-nouveau and delacroix have no box.
 
 **Two kinds of random.** "↻ Another version" (top) = random with the map: the list of nodes stays visible. "↻ random-mystery" (in the box) = random without the map: it lands on one of the box's arrows, and hides the list of nodes and arrows (`&m=1` in the URL).
 
