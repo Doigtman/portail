@@ -20,6 +20,12 @@ Each visit lands at random on one of 7 versions of "env" (the application form a
 
 **Graph fusion box.** blueprint and old-print carry the "copying graphs" text directly in a box. night-scan, more-than-smart and both land instances carry the same box in short, with two arrows (to fusion-text and fusion-picture) and a **random-mystery** button. art-nouveau and delacroix have no box.
 
+**Why a link, in two languages.** The "why a link" section (more-than-smart, art-nouveau, delacroix) now has a visible "→ en français", which follows branch `fr` (mix) to one of:
+- `why-fr-poetic`: French with the "plus que"; the phrase « résolu plus qu'optimalement » opens the oxymoron-pleonasm story; links to discuss it and back to English;
+- `why-fr-plain` / `why-fr-plain-more` (siblings, group `why-fr`): plain translation; either nothing more (only "→ in English"), or links to the poetic reformulation, to the discussion, and to English.
+
+`why-en` is the English section on its own, with "→ en français": English ↔ French is a loop. `oxy-discuss` opens a conversation with Claude, given only the phrase and the fact that it is a candidate oxymoron-pleonasm, staying on it.
+
 **Branches and their random.** A branch (`BRANCHES` in `index.html`) goes from one source vertex to several target vertices, with a mode:
 - `mix`: random target, with the map (list of nodes) with probability `mapOdds`, otherwise mystery (map hidden);
 - `map`: random target, map shown;
