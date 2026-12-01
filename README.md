@@ -17,12 +17,20 @@ Each visit lands at random on one of 7 versions of "env" (the application form a
 | delacroix | after Delacroix | as art-nouveau |
 | fusion-text | none | "Copying graphs: from sums to products" (the car in the plane), as text |
 | fusion-picture | none | the same, as an illustration |
+| joke-video | none | the joke, English video hosted here (`media/joke-en.mp4`) |
+| joke-youtube | none | the joke, same video on YouTube |
 
 **Graph fusion box.** blueprint and old-print carry the "copying graphs" text directly in a box. night-scan, more-than-smart and land carry the same box in short, with two arrows (to fusion-text and fusion-picture) and a **random-mystery** button. art-nouveau and delacroix have no box.
 
-**Two kinds of random.** "↻ Another version" (top) = random with the map: the list of nodes stays visible. "↻ random-mystery" (in the box) = random without the map: it lands on one of the box's arrows, and hides the list of nodes and arrows (`&m=1` in the URL).
+**Branches and their random.** A branch (`BRANCHES` in `index.html`) goes from one source vertex to several target vertices, with a mode:
+- `mix`: random target, with the map (list of nodes) with probability `mapOdds`, otherwise mystery (map hidden);
+- `map`: random target, map shown;
+- `mystery`: random target, map hidden;
+- `none`: no random at all, every target is offered and the reader picks.
 
-**Arrival.** Opening the page without `?v=`: one time in three, random with the map (a form version); two times in three, random-mystery (any node, map hidden). The odds are `ARRIVAL_MAP_ODDS` in `index.html`.
+For now: `arrival` (opening the page without `?v=`) is `mix` with `mapOdds` 1/3, drawing among the form versions when the map is shown and among all nodes in mystery; `joke` (the spirituality sentence in land → joke-video or joke-youtube) is `mix` with `mapOdds` 1/3.
+
+**Two kinds of random (graph fusion box).** "↻ Another version" (top) = random with the map: the list of nodes stays visible. "↻ random-mystery" (in the box) = random without the map: it lands on one of the box's arrows, and hides the list of nodes and arrows (`&m=1` in the URL).
 
 ## Graph
 
