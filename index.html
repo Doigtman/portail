@@ -106,7 +106,7 @@ h1{font:600 clamp(27px,4.6vw,40px)/1.12 "Cormorant Garamond",Georgia,serif;margi
 <main class="wrap">
  <div class="stage" id="stage">
   <div class="deco" id="deco" aria-hidden="true"></div>
-  <div class="kicker">env · the form as its reader sees it, filtered</div>
+  <div class="kicker" id="kicker"></div>
   <h1>Claude for Open Source — my application</h1>
   <p class="sub">Jean Camille d'Ornano · “Doigtman” · Paris</p>
   <div id="sign"></div>
@@ -126,6 +126,7 @@ h1{font:600 clamp(27px,4.6vw,40px)/1.12 "Cormorant Garamond",Georgia,serif;margi
  </div>
 
  <nav class="nodes" aria-label="All versions">Nodes of this tree: <span id="nodes"></span></nav>
+ <nav class="nodes" aria-label="Arrows from this node">Arrows from this node: <span id="edges"></span></nav>
  <p class="note">A personal, deliberately altered reconstruction of an application form. Not an Anthropic page. Each version is a candidate reference text, open to change; arrows leaving it need not stay about this application.</p>
 </main>
 
@@ -141,6 +142,8 @@ const IMPACT = [
 ];
 
 const ACID = "This is roughly what the form looks like from there, except that here the text holds still.";
+const SPIRIT = "All spiritual experiences are interesting; I have a long experience of the sober edition.";
+const JOKE = ""; // the joke SPIRIT leads to (to be written by Jean Camille); while empty, SPIRIT is plain text
 
 const USE = "Concretely: turn the label app into something anyone can install and try on their own photos and sounds; let the hyperprompt really run (long multi-session loops, twin sessions, torch-passing) and see what it converges to; build a first prototype of the graph language; keep everything public. Claude codes, I think; Ultra lets the two keep the same pace.";
 
@@ -162,15 +165,27 @@ const PQ = "“The deadline problem, solved more than optimally.”";
 const OXY = "Here you go: a candidate instance of an <b>oxymoron-pleonasm</b>. “More than optimal” insists on the best (a pleonasm) and contradicts itself, since nothing is more than optimal (an oxymoron). And “oxymoron-pleonasm” is itself an oxymoron.";
 
 const VERSIONS = [
- {id:"blueprint",       name:"Blueprint",       kind:"standard", belief:true},
- {id:"old-print",       name:"Old print",       kind:"standard", belief:true},
- {id:"night-scan",      name:"Night scan",      kind:"standard", belief:false},
- {id:"more-than-smart", name:"Duotone · more than smart", kind:"smart", belief:true},
- {id:"acid",            name:"I've already taken acid ;)", kind:"acid",     belief:true},
- {id:"art-nouveau",     name:"Art Nouveau",     kind:"poetic",   belief:true},
- {id:"delacroix",       name:"After Delacroix", kind:"poetic",   belief:true}
+ {id:"blueprint",       name:"Blueprint",       type:"reader", kind:"standard", belief:true},
+ {id:"old-print",       name:"Old print",       type:"reader", kind:"standard", belief:true},
+ {id:"night-scan",      name:"Night scan",      type:"reader", kind:"standard", belief:false},
+ {id:"more-than-smart", name:"Duotone · more than smart", type:"reader", kind:"smart", belief:true},
+ {id:"acid",            name:"I've already taken acid ;)", type:"reader", kind:"acid", belief:true},
+ {id:"art-nouveau",     name:"Art Nouveau",     type:"reader", kind:"poetic", belief:true},
+ {id:"delacroix",       name:"After Delacroix", type:"reader", kind:"poetic", belief:true}
 ];
-const POETIC = VERSIONS.filter(v => v.kind === "poetic").map(v => v.id);
+
+// Graph: nodes are VERSIONS, typed by TYPES; edges are EDGES, each with a free label.
+// An edge may later point outside this application (to: any id of a future node).
+const TYPES = {
+ reader: "the form as its reader sees it",
+ me:     "the form as I see it",
+ meta:   "what the reader thinks I believe they see"
+};
+const EDGES = [
+ {from:"more-than-smart", to:"art-nouveau", label:"the deadline problem, solved more than optimally"},
+ {from:"more-than-smart", to:"delacroix",   label:"the deadline problem, solved more than optimally"}
+];
+const out = id => EDGES.filter(e => e.from === id && VERSIONS.some(x => x.id === e.to));
 
 const NOUVEAU_FRAME = `<svg viewBox="0 0 400 600" preserveAspectRatio="none" width="100%" height="100%" fill="none" stroke="#a8822a" stroke-width="1.6">
 <rect x="10" y="10" width="380" height="580" rx="18" vector-effect="non-scaling-stroke"/>
@@ -191,9 +206,13 @@ function render(v){
  document.getElementById("vnum").textContent = i + "/" + VERSIONS.length;
  document.getElementById("vname").textContent = "“" + v.name + "”";
  document.getElementById("vcount").textContent = VERSIONS.length;
+ document.getElementById("kicker").textContent = "env · " + TYPES[v.type] + ", filtered";
  document.title = "env " + i + "/" + VERSIONS.length + " · " + v.name + " — Jean Camille d'Ornano";
 
- document.getElementById("impact").innerHTML = (v.kind === "acid" ? P([ACID]) : "") + P(IMPACT);
+ const spirit = JOKE
+  ? `<p><button class="pq" type="button" id="jkb" aria-expanded="false">${SPIRIT}</button></p><div class="reveal" id="jk">${JOKE}</div>`
+  : P([SPIRIT]);
+ document.getElementById("impact").innerHTML = (v.kind === "acid" ? P([ACID]) + spirit : "") + P(IMPACT);
  document.getElementById("use").innerHTML = P([USE]);
  document.getElementById("other").innerHTML = (v.belief ? `<p class="belief">${BELIEF}</p>` : "") + LINKS;
 
@@ -204,7 +223,7 @@ function render(v){
 
  let why = "";
  if (v.kind === "smart") {
-  const to = POETIC[Math.floor(Math.random()*POETIC.length)];
+  const e = out(v.id); const to = e[Math.floor(Math.random()*e.length)].to;
   why = P(SMART) + `<p><a class="pq" href="?v=${to}" data-v="${to}">${PQ}</a></p>`;
  } else if (v.kind === "poetic") {
   why = P(SMART) + `<p><button class="pq" type="button" id="pqb" aria-expanded="false">${PQ}</button></p><div class="reveal" id="rev">${OXY}</div>`;
@@ -212,12 +231,18 @@ function render(v){
  document.getElementById("why").innerHTML = why ? `<div class="f"><label>Why a link and not a text?</label><div class="v">${why}</div></div>` : "";
 
  const b = document.getElementById("pqb");
+ const jb = document.getElementById("jkb");
+ if (jb) jb.onclick = () => { const r = document.getElementById("jk"); r.classList.toggle("on"); jb.setAttribute("aria-expanded", r.classList.contains("on")); };
  if (b) b.onclick = () => { const r = document.getElementById("rev"); r.classList.toggle("on"); b.setAttribute("aria-expanded", r.classList.contains("on")); };
  document.querySelectorAll("a.pq[data-v]").forEach(a => a.onclick = e => { e.preventDefault(); go(VERSIONS.find(x => x.id === a.dataset.v)); });
 
  document.getElementById("nodes").innerHTML = VERSIONS.map((x, k) =>
   `<a href="?v=${x.id}" data-v="${x.id}" class="${x.id === v.id ? "cur" : ""}">${k+1} · ${x.name}</a>`).join("");
- document.querySelectorAll("#nodes a").forEach(a => a.onclick = e => { e.preventDefault(); go(VERSIONS.find(x => x.id === a.dataset.v)); });
+ const ed = out(v.id);
+ document.getElementById("edges").innerHTML = ed.length
+  ? ed.map(e => `<a href="?v=${e.to}" data-v="${e.to}" title="${e.label}">→ ${VERSIONS.find(x => x.id === e.to).name} · <i>${e.label}</i></a>`).join("")
+  : "none yet";
+ document.querySelectorAll("#nodes a, #edges a").forEach(a => a.onclick = e => { e.preventDefault(); go(VERSIONS.find(x => x.id === a.dataset.v)); });
 }
 
 function go(v){
