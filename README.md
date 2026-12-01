@@ -12,16 +12,23 @@ Each visit lands at random on one of 7 versions of "env" (the application form a
 | old-print | sepia + grain | standard |
 | night-scan | grayscale + scanlines | standard (without the closing belief) |
 | more-than-smart | duotone | standard + "why a link" (deadline turned into an advantage) |
-| acid | acid (chip: "I've already taken acid ;)") | standard + short note + "all spiritual experiences are interesting…" (leads to a joke, to come) + "Welcome to Self-Evolving Land" sign |
+| acid | acid (chip: "I've already taken acid ;)") | standard + short note + spirituality paragraph (a concern, like biology and neuroscience; leads to a joke, to come) + "Welcome to Self-Evolving Land" sign |
 | art-nouveau | Art Nouveau | as more-than-smart + the "more than optimal" oxymoron-pleonasm |
 | delacroix | after Delacroix | as art-nouveau |
+| fusion-text | none | "Copying graphs: from sums to products" (the car in the plane), as text |
+| fusion-picture | none | the same, as an illustration |
+
+**Graph fusion box.** blueprint and old-print carry the "copying graphs" text directly in a box. night-scan, more-than-smart and acid carry the same box in short, with two arrows (to fusion-text and fusion-picture) and a **random-mystery** button. art-nouveau and delacroix have no box.
+
+**Two kinds of random.** "↻ Another version" (top) = random with the map: the list of nodes stays visible. "↻ random-mystery" (in the box) = random without the map: it lands on one of the box's arrows, and hides the list of nodes and arrows (`&m=1` in the URL).
 
 ## Graph
 
 The page is a graph with typed nodes and labelled edges, all in `index.html`:
 
 - `VERSIONS`: the nodes. Each has a `type`, a key of `TYPES`.
-- `TYPES`: the kinds of branch. For now: `reader` (the form as its reader sees it), `me` (the form as I see it), `meta` (what the reader thinks I believe they see). All current nodes are `reader`.
+- `TYPES`: the kinds of branch. For now: `reader` (the form as its reader sees it), `me` (the form as I see it), `meta` (what the reader thinks I believe they see), `beyond` (a branch beyond the application). The 7 form versions are `reader`; the two fusion nodes are `beyond`.
+- Nodes with `kind:"page"` replace the form with their own text (`page:"text"`) or illustration (`page:"picture"`); "Another version" only draws among the form versions.
 - `EDGES`: the arrows, `{from, to, label}`, with a free text label. The page lists the arrows leaving the current node. An edge may later point to nodes that have nothing to do with the application.
 
 To add a node, add it to `VERSIONS` (and its texts); to add an arrow, add it to `EDGES`. Author: Jean Camille d'Ornano.
