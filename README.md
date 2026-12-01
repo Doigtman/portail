@@ -28,8 +28,10 @@ Each visit lands at random on one of 7 versions of "env" (the application form a
 
 **From the oxymoron to the graph-friendly language.** Only in this section: the oxymoron-pleonasm story ("More than oxymore") leads to **N8** (branch `n8`), then to **a universal language?** (branch `lang`), then to the graph-friendly language section of the hyperprompt (`HYPERPROMPT.md`, §5, in cantor-trajectory-watermarking). Each idea comes in three kinds of node, drawn by random mix:
 - text (`n8-text`, `lang-text`);
-- video (`n8-video-1`, `n8-video-2`, in `media/`);
+- video: hosted here (`n8-video-en`, `n8-video-fr`, `lang-video-en`, `lang-video-fr`, files in `media/`) or as a YouTube link (`n8-youtube-fr`, `lang-youtube-fr`); English YouTube links to come;
 - orienting chat (`n8-chat`, `lang-chat`, and `oxy-discuss`): opens Claude starting from the idea and drifting toward the next topics (`ATTRACTORS`). Forcing is `weak` for now (suggest a little, do not insist); `strong` exists in `FORCE`, for later.
+
+**Feedback.** After a random draw (any mode), one time in two, the target shows three buttons: "You like it" (+1 to its frequency in that branch), "You don't like it" (−1, not below 0), "I could like it, for now I'm intrigued…" (no effect). Every target starts at frequency 3 (`BASE_FREQ`); draws are weighted by frequency. For now frequencies are kept per reader, in the browser.
 
 **Branches and their random.** A branch (`BRANCHES` in `index.html`) goes from one source vertex to several target vertices, with a mode:
 - `mix`: random target, with the map (list of nodes) with probability `mapOdds`, otherwise mystery (map hidden);
