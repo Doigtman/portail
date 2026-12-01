@@ -47,6 +47,8 @@ h1{font:600 clamp(27px,4.6vw,40px)/1.12 "Cormorant Garamond",Georgia,serif;margi
 .box .go{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 .box .go a,.box .go button{font:500 13.5px Inter,sans-serif;padding:6px 13px;border-radius:999px;border:1px solid var(--line);background:var(--field);color:var(--ink);text-decoration:none;cursor:pointer}
 .page p{margin:0 0 1em}
+.page a.pq{display:inline-block;font:600 14.5px Inter,sans-serif;font-style:normal;text-decoration:none;padding:8px 16px;border:2px solid var(--accent);border-radius:999px;background:var(--note)}
+.page a.pq:hover{background:var(--accent);color:var(--paper)}
 .page svg{width:100%;height:auto;display:block;margin:8px 0 4px}
 .mystery .nodes{display:none}
 .fb{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:18px;font-size:13.5px}
@@ -239,7 +241,7 @@ const chatLink = (start, attractors, force) =>
  `<p><a class="pq" href="https://claude.ai/new?q=${encodeURIComponent(chatPrompt(start, attractors, force))}" target="_blank" rel="noopener">→ open the conversation with Claude</a></p>`;
 const hostedVideo = f => `<video controls preload="none" playsinline poster="media/${f}.jpg" src="media/${f}.mp4" style="width:100%;border-radius:8px;display:block"></video>`;
 const ytLink = id => `<p><a class="pq" href="https://youtu.be/${id}">→ youtu.be/${id}</a></p>`;
-const YT = {n8_fr: "NUjce65xsSA", lang_fr: "KSly0tskez0"};
+const YT = {n8_fr: "NUjce65xsSA", lang_fr: "KSly0tskez0", n8_en: "z0WApx5vRT0", lang_en: "DZR9-LdpLso"};
 const NEXT_LANG = () => link("lang", "→ a universal language?", true);
 const NEXT_GF = () => `<p><a class="pq" href="${GF_URL}">→ the graph-friendly language, in the hyperprompt</a></p>` + link("fusion-picture", "→ the little car");
 const link = (to, text, br) => `<p><a class="pq" href="?v=${to}" ${br ? "data-br" : "data-v"}="${to}">${text}</a></p>`;
@@ -292,11 +294,13 @@ const VERSIONS = [
  ,{id:"n8-text",    group:"n8", name:"N8 · text",  type:"beyond", kind:"page", page:"n8-text"}
  ,{id:"n8-video-en",   group:"n8", name:"N8 · video", type:"beyond", kind:"page", page:"n8-video-en"}
  ,{id:"n8-video-fr",   group:"n8", name:"N8 · vidéo", type:"beyond", kind:"page", page:"n8-video-fr"}
+ ,{id:"n8-youtube-en", group:"n8", name:"N8 · video link", type:"beyond", kind:"page", page:"n8-youtube-en"}
  ,{id:"n8-youtube-fr", group:"n8", name:"N8 · lien vidéo", type:"beyond", kind:"page", page:"n8-youtube-fr"}
  ,{id:"n8-chat",    group:"n8", name:"N8 · chat",  type:"beyond", kind:"page", page:"n8-chat"}
  ,{id:"lang-text",  group:"lang", name:"A universal language? · text", type:"beyond", kind:"page", page:"lang-text"}
  ,{id:"lang-video-en",   group:"lang", name:"A universal language? · video", type:"beyond", kind:"page", page:"lang-video-en"}
  ,{id:"lang-video-fr",   group:"lang", name:"Un langage universel ? · vidéo", type:"beyond", kind:"page", page:"lang-video-fr"}
+ ,{id:"lang-youtube-en", group:"lang", name:"A universal language? · video link", type:"beyond", kind:"page", page:"lang-youtube-en"}
  ,{id:"lang-youtube-fr", group:"lang", name:"Un langage universel ? · lien vidéo", type:"beyond", kind:"page", page:"lang-youtube-fr"}
  ,{id:"lang-chat",  group:"lang", name:"A universal language? · chat", type:"beyond", kind:"page", page:"lang-chat"}
  ,{id:"oxy-discuss",     name:"Discuss the oxymoron-pleonasm", type:"beyond", kind:"page", page:"oxy-discuss"}
@@ -320,11 +324,13 @@ const PAGES = {
  "n8-text":       {title: () => "N8", html: () => P(N8_TEXT) + NEXT_LANG()},
  "n8-video-en":   {title: () => "N8", html: () => hostedVideo("n8-en") + NEXT_LANG()},
  "n8-video-fr":   {title: () => "N8", html: () => hostedVideo("n8-fr") + NEXT_LANG()},
+ "n8-youtube-en": {title: () => "N8", html: () => ytLink(YT.n8_en) + NEXT_LANG()},
  "n8-youtube-fr": {title: () => "N8", html: () => ytLink(YT.n8_fr) + NEXT_LANG()},
  "n8-chat":       {title: () => "N8", html: () => P([N8_TEXT[0], N8_TEXT[1]]) + chatLink("n8", ["lang", "gf"]) + NEXT_LANG()},
  "lang-text":       {title: () => "A universal language?", html: () => P(LANG_TEXT) + NEXT_GF()},
  "lang-video-en":   {title: () => "A universal language?", html: () => hostedVideo("lang-en") + NEXT_GF()},
  "lang-video-fr":   {title: () => "Un langage universel ?", html: () => hostedVideo("lang-fr") + NEXT_GF()},
+ "lang-youtube-en": {title: () => "A universal language?", html: () => ytLink(YT.lang_en) + NEXT_GF()},
  "lang-youtube-fr": {title: () => "Un langage universel ?", html: () => ytLink(YT.lang_fr) + NEXT_GF()},
  "lang-chat":       {title: () => "A universal language?", html: () => P([LANG_TEXT[0]]) + chatLink("lang", ["gf"]) + NEXT_GF()},
  "oxy-discuss": {title: () => "Oxymore-pléonasme : en discuter", html: () =>
@@ -341,8 +347,8 @@ const BRANCHES = {
  arrival: {from:"portail", to:"*", mode:"mix", mapOdds:1/3, label:"arriving"},
  land:    {from:"env", to:["land-video","land-youtube"], mode:"mix", mapOdds:1/3, label:"Self-Evolving Land"},
  fr:      {from:"why-en", to:["why-fr-poetic","why-fr-plain","why-fr-plain-more"], mode:"mix", mapOdds:1/3, label:"en français"},
- n8:      {from:"oxy", to:["n8-text","n8-video-en","n8-video-fr","n8-youtube-fr","n8-chat"], mode:"mix", mapOdds:1/3, label:"N8"},
- lang:    {from:"n8", to:["lang-text","lang-video-en","lang-video-fr","lang-youtube-fr","lang-chat"], mode:"mix", mapOdds:1/3, label:"a universal language?"},
+ n8:      {from:"oxy", to:["n8-text","n8-video-en","n8-video-fr","n8-youtube-en","n8-youtube-fr","n8-chat"], mode:"mix", mapOdds:1/3, label:"N8"},
+ lang:    {from:"n8", to:["lang-text","lang-video-en","lang-video-fr","lang-youtube-en","lang-youtube-fr","lang-chat"], mode:"mix", mapOdds:1/3, label:"a universal language?"},
  "why-fr": {from:"why-en", to:["why-fr-plain","why-fr-plain-more"], mode:"mix", mapOdds:1/3, label:"traduction"}
 };
 Object.keys(BRANCHES).forEach(k => BRANCHES[k].key = k);
@@ -389,7 +395,7 @@ const EDGES = [
  {from:"why-fr-poetic", to:"oxy-discuss", label:"en discuter"}, {from:"why-fr-poetic", to:"why-en", label:"in English"},
  {from:"why-fr-plain", to:"why-en", label:"in English"},
  {from:"why-fr-plain-more", to:"why-fr-poetic", label:"reformulation poétique"}, {from:"why-fr-plain-more", to:"oxy-discuss", label:"en discuter"}, {from:"why-fr-plain-more", to:"why-en", label:"in English"},
- ...["n8-text","n8-video-en","n8-video-fr","n8-youtube-fr","n8-chat"].flatMap(f => [{from:"oxy-discuss", to:f, label:"N8"}, ...["lang-text","lang-video-en","lang-video-fr","lang-youtube-fr","lang-chat"].map(to => ({from:f, to, label:"a universal language?"}))]),
+ ...["n8-text","n8-video-en","n8-video-fr","n8-youtube-en","n8-youtube-fr","n8-chat"].flatMap(f => [{from:"oxy-discuss", to:f, label:"N8"}, ...["lang-text","lang-video-en","lang-video-fr","lang-youtube-en","lang-youtube-fr","lang-chat"].map(to => ({from:f, to, label:"a universal language?"}))]),
  {from:"oxy-discuss", to:"why-fr-poetic", label:"retour à la phrase"}, {from:"oxy-discuss", to:"why-en", label:"in English"}
 ];
 const out = id => EDGES.filter(e => e.from === id && VERSIONS.some(x => x.id === e.to));
