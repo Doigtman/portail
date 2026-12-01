@@ -1,6 +1,6 @@
 # env — a living application
 
-One fixed link, a page that keeps improving: https://doigtman.github.io/env/
+One fixed link, a page that keeps improving: https://doigtman.github.io/portail/
 
 The link given in the application form, https://doigtman.github.io/cantor-trajectory-watermarking/, still works: it redirects here and keeps `?v=<id>`.
 
