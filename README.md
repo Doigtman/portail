@@ -12,15 +12,13 @@ Each visit lands at random on one of 7 versions of "env" (the application form a
 | old-print | sepia + grain | standard |
 | night-scan | grayscale + scanlines | standard (without the closing belief) |
 | more-than-smart | duotone | standard + "why a link" (deadline turned into an advantage) |
-| land | wavy, rotating hues (button in the list of nodes: "I've already taken acid ;)") | standard + short note + spirituality paragraph (a concern, like biology and neuroscience; leads to a joke, to come) + "Welcome to Self-Evolving Land" sign |
+| land-video, land-youtube | wavy, rotating hues (one button in the list of nodes: "I've already taken acid ;)") | two sibling instances, reached through branch `land`: standard + short note + spirituality paragraph (a concern, like biology and neuroscience), which opens in place the video hosted here (`media/sober-en.mp4`) or its YouTube link + "Welcome to Self-Evolving Land" sign |
 | art-nouveau | Art Nouveau | as more-than-smart + the "more than optimal" oxymoron-pleonasm |
 | delacroix | after Delacroix | as art-nouveau |
 | fusion-text | none | "Copying graphs: from sums to products" (the car in the plane), as text |
 | fusion-picture | none | the same, as an illustration |
-| joke-video | none | the joke, English video hosted here (`media/joke-en.mp4`) |
-| joke-youtube | none | the joke, same video on YouTube |
 
-**Graph fusion box.** blueprint and old-print carry the "copying graphs" text directly in a box. night-scan, more-than-smart and land carry the same box in short, with two arrows (to fusion-text and fusion-picture) and a **random-mystery** button. art-nouveau and delacroix have no box.
+**Graph fusion box.** blueprint and old-print carry the "copying graphs" text directly in a box. night-scan, more-than-smart and both land instances carry the same box in short, with two arrows (to fusion-text and fusion-picture) and a **random-mystery** button. art-nouveau and delacroix have no box.
 
 **Branches and their random.** A branch (`BRANCHES` in `index.html`) goes from one source vertex to several target vertices, with a mode:
 - `mix`: random target, with the map (list of nodes) with probability `mapOdds`, otherwise mystery (map hidden);
@@ -28,7 +26,7 @@ Each visit lands at random on one of 7 versions of "env" (the application form a
 - `mystery`: random target, map hidden;
 - `none`: no random at all, every target is offered and the reader picks.
 
-For now: `arrival` (opening the page without `?v=`) is `mix` with `mapOdds` 1/3, drawing among the form versions when the map is shown and among all nodes in mystery; `joke` (the spirituality sentence in land → joke-video or joke-youtube) is `mix` with `mapOdds` 1/3.
+For now: `arrival` (opening the page without `?v=`) is `mix` with `mapOdds` 1/3, drawing among the form versions when the map is shown and among all nodes in mystery; `land` (env → land-video or land-youtube, the sibling instances of the land node) is `mix` with `mapOdds` 1/3. In the list of nodes, a group of siblings has one button, which follows its branch; `?v=land` does the same.
 
 **Two kinds of random (graph fusion box).** "↻ Another version" (top) = random with the map: the list of nodes stays visible. "↻ random-mystery" (in the box) = random without the map: it lands on one of the box's arrows, and hides the list of nodes and arrows (`&m=1` in the URL).
 
