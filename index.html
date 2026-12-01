@@ -521,10 +521,10 @@ const OLD_IDS = {["a"+"cid"]:"land"};
 const qs = new URLSearchParams(location.search), q = OLD_IDS[qs.get("v")] || qs.get("v");
 if (BRANCHES[q] && !VERSIONS.find(v => v.id === q)) { const f = follow(BRANCHES[q]); render(f.v, f.mystery); }
 else {
-// Arrival without ?v= follows BRANCHES.arrival: with the map it draws among the form versions only,
-// in mystery among all nodes.
+// Arrival without ?v= follows BRANCHES.arrival (mix), always among the form versions.
 let start = VERSIONS.find(v => v.id === q), mystery = !!start && qs.get("m") === "1";
-if (!start) ({v: start, mystery} = follow(BRANCHES.arrival, FORM));
+// Every arrival (map or mystery) lands on a version of the form, so the three answers are always there.
+if (!start) ({v: start, mystery} = follow({...BRANCHES.arrival, to: FORM.map(v => v.id)}, FORM));
 render(start, mystery);
 }
 document.getElementById("again").onclick = () => go(pick(cur.id));

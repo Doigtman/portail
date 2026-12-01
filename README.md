@@ -39,7 +39,7 @@ Each visit lands at random on one of 7 versions of "env" (the application form a
 - `mystery`: random target, map hidden;
 - `none`: no random at all, every target is offered and the reader picks.
 
-For now: `arrival` (opening the page without `?v=`) is `mix` with `mapOdds` 1/3, drawing among the form versions when the map is shown and among all nodes in mystery; `land` (env → land-video or land-youtube, the sibling instances of the land node) is `mix` with `mapOdds` 1/3. In the list of nodes, a group of siblings has one button, which follows its branch; `?v=land` does the same.
+For now: `arrival` (opening the page without `?v=`) is `mix` with `mapOdds` 1/3, always drawing among the form versions (map or mystery), so the three answers of the application are always there; `land` (env → land-video or land-youtube, the sibling instances of the land node) is `mix` with `mapOdds` 1/3. In the list of nodes, a group of siblings has one button, which follows its branch; `?v=land` does the same.
 
 **Two kinds of random (graph fusion box).** "↻ Another version" (top) = random with the map: the list of nodes stays visible. "↻ random-mystery" (in the box) = random without the map: it lands on one of the box's arrows, and hides the list of nodes and arrows (`&m=1` in the URL).
 
