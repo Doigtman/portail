@@ -315,8 +315,15 @@ function go(v, mystery){
 }
 
 const qs = new URLSearchParams(location.search), q = qs.get("v");
-const start = VERSIONS.find(v => v.id === q) || pick(null);
-render(start, qs.get("m") === "1" && start.id === q);
+// Arrival without ?v=: one time in three, random-map (a form version, list of nodes visible);
+// two times in three, random-mystery (any node, list of nodes hidden).
+const ARRIVAL_MAP_ODDS = 1/3;
+let start = VERSIONS.find(v => v.id === q), mystery = !!start && qs.get("m") === "1";
+if (!start) {
+ if (Math.random() < ARRIVAL_MAP_ODDS) start = pick(null);
+ else { start = VERSIONS[Math.floor(Math.random()*VERSIONS.length)]; mystery = true; }
+}
+render(start, mystery);
 document.getElementById("again").onclick = () => go(pick(cur.id));
 </script>
 </body>

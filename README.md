@@ -22,6 +22,8 @@ Each visit lands at random on one of 7 versions of "env" (the application form a
 
 **Two kinds of random.** "↻ Another version" (top) = random with the map: the list of nodes stays visible. "↻ random-mystery" (in the box) = random without the map: it lands on one of the box's arrows, and hides the list of nodes and arrows (`&m=1` in the URL).
 
+**Arrival.** Opening the page without `?v=`: one time in three, random with the map (a form version); two times in three, random-mystery (any node, map hidden). The odds are `ARRIVAL_MAP_ODDS` in `index.html`.
+
 ## Graph
 
 The page is a graph with typed nodes and labelled edges, all in `index.html`:
