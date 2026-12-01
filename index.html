@@ -51,7 +51,8 @@ h1{font:600 clamp(27px,4.6vw,40px)/1.12 "Cormorant Garamond",Georgia,serif;margi
 .page a.pq:hover{background:var(--accent);color:var(--paper)}
 .page svg{width:100%;height:auto;display:block;margin:8px 0 4px}
 .mystery .nodes{display:none}
-.fb{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:18px;font-size:13.5px}
+.fb{margin-top:18px;font-size:13.5px}
+.fbrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}
 .fb:empty{display:none}
 .fb button{font:500 13px Inter,sans-serif;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--field);color:var(--ink);cursor:pointer}
 
@@ -369,7 +370,9 @@ const enter = g => BRANCHES[g] ? follow(BRANCHES[g]) : {v: VERSIONS.find(v => v.
 // Feedback: after a random draw, one time in two, the target asks whether the reader likes it.
 // Like: +1 to that target's frequency in that branch; dislike: -1 (not below 0); "intrigued": no effect.
 // For now the frequencies live in this browser only (localStorage), one set per reader.
-const BASE_FREQ = 3, FEEDBACK_ODDS = 1/2;
+const BASE_FREQ = 3, FEEDBACK_ODDS = 1/2, POLL_ABOUT_POLL_ODDS = 1/2;
+// When the poll shows, one time in two it also asks whether the poll itself is liked (counted, no effect on draws).
+const countPoll = k => { try { const x = "portail:poll:" + k; localStorage.setItem(x, (+localStorage.getItem(x) || 0) + 1); } catch(e) {} };
 const fkey = (b, id) => "portail:freq:" + b + ":" + id;
 const freq = (b, id) => { try { const x = localStorage.getItem(fkey(b, id)); return x === null ? BASE_FREQ : +x; } catch(e) { return BASE_FREQ; } };
 const setFreq = (b, id, x) => { try { localStorage.setItem(fkey(b, id), Math.max(0, x)); } catch(e) {} };
@@ -434,10 +437,14 @@ function render(v, mystery){
   ? `<a href="?v=claude-improvements" data-v="claude-improvements">Claude improvements</a>` : "";
  const fb = document.getElementById("fb");
  fb.innerHTML = fromDraw && Math.random() < FEEDBACK_ODDS
-  ? `<button type="button" data-d="1">You like it</button><button type="button" data-d="-1">You don't like it</button><button type="button" data-d="0">I could like it, for now I'm intrigued…</button>` : "";
- fb.querySelectorAll("button").forEach(b => b.onclick = () => {
+  ? `<div class="fbrow" id="fb1"><button type="button" data-d="1">You like it</button><button type="button" data-d="-1">You don't like it</button><button type="button" data-d="0">I could like it, for now I'm intrigued…</button></div>`
+    + (Math.random() < POLL_ABOUT_POLL_ODDS ? `<div class="fbrow" id="fb2"><span>And this poll?</span><button type="button" data-p="yes">I like it</button><button type="button" data-p="no">I don't like it</button><button type="button" data-p="none">No opinion</button></div>` : "")
+  : "";
+ fb.querySelectorAll("#fb1 button").forEach(b => b.onclick = () => {
   const d = +b.dataset.d; if (d) setFreq(fromDraw.branch, fromDraw.id, freq(fromDraw.branch, fromDraw.id) + d);
-  fb.innerHTML = "<span>Noted.</span>"; });
+  document.getElementById("fb1").innerHTML = "<span>Noted.</span>"; });
+ fb.querySelectorAll("#fb2 button").forEach(b => b.onclick = () => {
+  countPoll(b.dataset.p); document.getElementById("fb2").innerHTML = "<span>Noted.</span>"; });
  const isPage = v.kind === "page";
  document.body.className = "v-" + v.id + (mystery ? " mystery" : "");
  const i = GROUPS.indexOf(groupOf(v)) + 1;
