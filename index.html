@@ -73,7 +73,7 @@ h1{font:600 clamp(27px,4.6vw,40px)/1.12 "Cormorant Garamond",Georgia,serif;margi
 .v-night-scan .deco{background:repeating-linear-gradient(0deg,rgba(0,0,0,.09) 0 1px,transparent 1px 3px);mix-blend-mode:multiply}
 .v-night-scan .stage::after{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;box-shadow:inset 0 0 120px rgba(0,0,0,.45)}
 
-/* 4 — Duotone (more than smart) */
+/* 4 — Duotone (more than optimal) */
 .v-more-than-smart .stage{filter:url(#duo)}
 
 /* 5 — Self-Evolving Land (wavy, rotating hues) */
@@ -193,7 +193,7 @@ const LINKS = `<ul class="links">
 
 const SMART = [
  "Why a link rather than a text? An application has a deadline, and once it is sent it can't be changed. Instead of fighting that, I turned it into an advantage: the form holds one fixed link, and the page behind it keeps getting better. The deadline is no longer the end of the work, only the moment the link was handed over.",
- "Smart, I think. More than smart."
+ "Optimal, I think. More than optimal."
 ];
 const PQ = "“The deadline problem, solved more than optimally.”";
 const OXY = `<p><b>More than oxymore</b></p>
@@ -206,7 +206,7 @@ const OXY = `<p><b>More than oxymore</b></p>
 // French side of the "why a link" section, and the small bilingual tree around it.
 const WHY_TITLE_FR = "Pourquoi un lien plutôt qu'un texte ?";
 const WHY_FR = "Une candidature a une date limite, et une fois envoyée, on ne peut plus la modifier. Au lieu de lutter contre ça, j'en ai fait un avantage : le formulaire contient un seul lien, fixe, et la page derrière ne cesse de s'améliorer. La date limite n'est plus la fin du travail, seulement le moment où le lien a été remis.";
-const WHY_FR_POETIC = ["Malin, je crois. Plus que malin."];
+const WHY_FR_POETIC = ["Optimal, je crois. Plus qu'optimal."];
 const PQ_FR = "« Le problème de la date limite, résolu plus qu'optimalement. »";
 const OXY_FR = `<p>Candidat à l'<b>oxymore-pléonasme</b>. « Optimal » veut déjà dire « le meilleur possible ». Dire « plus qu'optimal », c'est donc deux choses à la fois :</p>
 <p>– un <b>pléonasme</b> : on rajoute « plus » à ce qui est déjà au maximum, on dit deux fois la même chose (comme « monter en haut ») ;<br>
@@ -288,7 +288,7 @@ const VERSIONS = [
  {id:"blueprint",       name:"Blueprint",       type:"reader", kind:"standard", belief:true,  fusion:"direct"},
  {id:"old-print",       name:"Old print",       type:"reader", kind:"standard", belief:true,  fusion:"direct"},
  {id:"night-scan",      name:"Night scan",      type:"reader", kind:"standard", belief:false, fusion:"branch"},
- {id:"more-than-smart", name:"Duotone · more than smart", type:"reader", kind:"smart", belief:true, fusion:"branch"},
+ {id:"more-than-smart", name:"Duotone · more than optimal", type:"reader", kind:"smart", belief:true, fusion:"branch"},
  {id:"land-video",      group:"land", name:"Self-Evolving Land", chip:"I've already taken acid ;)", type:"reader", kind:"land", opens:"video",   belief:true, fusion:"branch"},
  {id:"land-youtube",    group:"land", name:"Self-Evolving Land", chip:"I've already taken acid ;)", type:"reader", kind:"land", opens:"youtube", belief:true, fusion:"branch"},
  {id:"art-nouveau",     name:"Art Nouveau",     type:"reader", kind:"poetic", belief:true},
