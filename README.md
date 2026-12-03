@@ -59,3 +59,13 @@ To add a node, add it to `VERSIONS` (and its texts); to add an arrow, add it to 
 ## Next
 
 Each of the 9 directions will offer several versions, in a mix of random-mystery and random-map.
+
+## Project graph (passations possibles)
+
+My GitHub is seen as a graph: each repository is a vertex, each line below an edge, i.e. a *passation possible* (a possible handoff: one project may hand over to the other or plug into it). These are not dependencies. The whole graph lives in [tronc-commun](https://github.com/Doigtman/tronc-commun) (`graphe.json`), with a [visual map](https://claude.ai/artifact/HRtNoghHWYWujpyvBt3zHp).
+
+| To / from | Type | Why |
+|---|---|---|
+| ← [tronc-commun](https://github.com/Doigtman/tronc-commun) | serves | Common trunk: map, glossary, conventions |
+| ← [ag](https://github.com/Doigtman/ag) | takes an idea from | "Interrupt without interrupting" (pre-move prompts), proposed here in the `claude-improvements` node |
+| ← [starter](https://github.com/Doigtman/starter) | uses | The presentation page can be a tree-shaped journey: this portal |
