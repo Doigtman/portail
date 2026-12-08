@@ -281,10 +281,12 @@ const FUSION_SVG = `<svg viewBox="0 0 660 230" role="img" aria-label="A car on t
 // hanging from it. The 9 nodes below are provisionally attached to the first one, "env".
 const ROOT = {id:"portail", name:"portail"};
 const TRUNK = [
- {id:"env", name:"env · my application to Claude for Open Source", parent:"portail"}
+ {id:"env", name:"env · my application to Claude for Open Source", parent:"portail"},
+ {id:"playlist", name:"YouTube · playlist", parent:"portail"}
 ];
 
 const VERSIONS = [
+ {id:"playlist-door", name:"YouTube · a possible door", type:"beyond", kind:"page", page:"playlist-door", under:"playlist"},
  {id:"blueprint",       name:"Blueprint",       type:"reader", kind:"standard", belief:true,  fusion:"direct"},
  {id:"old-print",       name:"Old print",       type:"reader", kind:"standard", belief:true,  fusion:"direct"},
  {id:"night-scan",      name:"Night scan",      type:"reader", kind:"standard", belief:false, fusion:"branch"},
@@ -321,6 +323,7 @@ const CLAUDE_IMPROVEMENTS = [
 ];
 const IMPROVEMENT_BUTTON_ODDS = 1/2;
 const PAGES = {
+ "playlist-door": {title: () => "Une porte potentielle", html: () => `<p>Point d’entrée suggéré : la quatrième vidéo de la playlist.</p><p><a href="https://youtube.com/playlist?list=PLTom9hd3io3g">Ouvrir la playlist sur YouTube</a></p>`},
  "text":         {title: () => FUSION_TITLE, html: () => P(FUSION)},
  "picture":      {title: () => FUSION_TITLE, html: () => FUSION_SVG + `<p>${FUSION_SHORT}</p>`},
  // English source: the section as on the form, with the "more than" phrase, and a visible way to French.
