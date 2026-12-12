@@ -60,6 +60,10 @@ To add a node, add it to `VERSIONS` (and its texts); to add an arrow, add it to 
 
 Each of the 9 directions will offer several versions, in a mix of random-mystery and random-map.
 
+- **Planned: a small selection of what was done on 12 December 2026** (evening "pot" in tronc-commun: markers, the robot school, sibling copies, fractal-friendly draws). *Possible handoff (passation):* that day's work, and the previous day's (Dot, Claude, ag, Beverly), will be available to plug in here.
+
+> **Naming principle.** As in mathematics, one thing may have several names, and several things may share one name. (Example: the same group of artists is called by several names.)
+
 ## Project graph (passations possibles)
 
 My GitHub is seen as a graph: each repository is a vertex, each line below an edge, i.e. a *passation possible* (a possible handoff: one project may hand over to the other or plug into it). These are not dependencies. The whole graph lives in [tronc-commun](https://github.com/Doigtman/tronc-commun) (`graphe.json`), with a [visual map](https://claude.ai/artifact/HRtNoghHWYWujpyvBt3zHp).
